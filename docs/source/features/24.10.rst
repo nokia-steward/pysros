@@ -1,6 +1,13 @@
 Release 24.10
 *************
 
+24.10.10
+########
+
+* Moves packaging configuration from ``setup.py`` to ``pyproject.toml``
+* Updates the minimum required version of ``ncclient`` to 0.7.1
+* Updates the minimum required version of ``lxml`` to 6.1.0
+
 24.10.9
 #######
 

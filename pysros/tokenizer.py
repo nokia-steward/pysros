@@ -3,7 +3,7 @@
 import collections
 import re
 
-from .errors import *
+from . import errors as err
 from .errors import make_exception
 
 NL_RE = "[\n]+"
@@ -77,17 +77,17 @@ def yang_parser(yang, handler):
         if res is None:
             if None in expected:
                 return None
-            raise make_exception(pysros_err_unexpected_end_of_yang)
+            raise make_exception(err.pysros_err_unexpected_end_of_yang)
         if res[0] not in expected:
-            raise make_exception(pysros_err_unexpected_token, token=res[1])
+            raise make_exception(err.pysros_err_unexpected_token, token=res[1])
         if res[0] == TOKEN_KIND_STR:
             ahead_token = next(it, None)
             while ahead_token and ahead_token[1] == "+":
                 ahead_token = next(it, None)
                 if ahead_token is None:
-                    raise make_exception(pysros_err_unexpected_end_of_yang)
+                    raise make_exception(err.pysros_err_unexpected_end_of_yang)
                 if ahead_token[0] != TOKEN_KIND_STR:
-                    raise make_exception(pysros_err_wrong_rhs)
+                    raise make_exception(err.pysros_err_wrong_rhs)
                 res = (res[0], res[1] + ahead_token[1])
                 ahead_token = next(it, None)
 
